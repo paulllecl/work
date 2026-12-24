@@ -1,4 +1,4 @@
-#Some searching algorythms written by hand
+#Searching algorithms
 import math
 
 
@@ -75,3 +75,22 @@ def interpolation_search(sorted_numbers:list[int],query:int)->int:
             high = pos - 1
 
     return -1
+
+
+#Sorting algorithms
+
+def bubble_sort(arr):
+    n = len(arr)
+
+    for i in range(n):
+        swapped = False
+
+        for j in range(n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+                swapped = True
+
+        if swapped == False: #early termination if array is already sorted
+            break
+
+    return arr
