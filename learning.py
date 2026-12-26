@@ -163,4 +163,4 @@ def quick_sort(arr:list[int], start, stop):
     quicksort(arr, split + 1, stop)
 
 
-#data types
+#data structures
