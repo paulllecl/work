@@ -2,13 +2,13 @@
 import math
 
 
-def linear_search(numbers:list[int],query:int)->int:
-    for i in len(numbers):
-        if numbers[i-1] == query:
-            return i-1
+def linear_search(numbers:list[int],query:int):
+    for i in range(len(numbers)):
+        if numbers[i] == query:
+            return i
     return -1
 
-def binary_search(sorted_numbers:list[int],query:int)->int: 
+def binary_search(sorted_numbers:list[int],query:int): 
     left = 0
     right = len(sorted_numbers)-1
 
@@ -27,7 +27,7 @@ def binary_search(sorted_numbers:list[int],query:int)->int:
     return -1
 
 
-def jump_search(sorted_numbers:list[int],query:int)->int:
+def jump_search(sorted_numbers:list[int],query:int):
     n = len(sorted_numbers)
 
     if n == 0:
@@ -51,11 +51,11 @@ def jump_search(sorted_numbers:list[int],query:int)->int:
     return -1
 
 
-def interpolation_search(sorted_numbers:list[int],query:int)->int:
+def interpolation_search(sorted_numbers:list[int],query:int):
     low = 0
     high = len(sorted_numbers) - 1
 
-    while low <= high and sorted_numbers[low] <= query <= sorted_numbers[high]
+    while low <= high and sorted_numbers[low] <= query <= sorted_numbers[high]:
     
         if sorted_numbers[low] == sorted_numbers[high]:
             return low if sorted_numbers[low] == query else -1
@@ -79,7 +79,7 @@ def interpolation_search(sorted_numbers:list[int],query:int)->int:
 
 #Sorting algorithms
 
-def bubble_sort(arr):
+def bubble_sort(arr:list[int]):
     n = len(arr)
 
     for i in range(n):
@@ -94,3 +94,73 @@ def bubble_sort(arr):
             break
 
     return arr
+
+
+def selection_sort(arr:list[int]):
+    n = len(arr)
+
+    for i in range(n):
+        min_idx = i
+
+        for j in range(i+1,n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+
+        arr[i],arr[min_idx] = arr[min_idx],arr[i]
+
+    return arr
+
+def insertion_sort(arr:list[int]):
+    n = len(arr)
+
+    for i in range(1,n):
+        key = arr[i]
+        j = i-1
+
+        while j>=0 and arr[j]>key:
+            arr[j + 1] = arr[j]
+            j -= 1
+
+        arr[j + 1] = key
+
+    return arr
+
+def merge_sort(arr:list[int]):
+    if len(arr)<=1:
+        return arr
+
+    mid = len(arr)//2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    sorted = []
+    i=j=0
+
+    while i < len(left) and j< len(right):
+        if left[i]<right[j]:
+            sorted.append(left[i])
+            i+=1
+        else:
+            sorted.append(right[j])
+            j+=1
+    return sorted + left[i:] + right[j:]
+
+def quick_sort(arr:list[int], start, stop):
+    if start >= stop:
+        return arr
+
+    pivot, split = arr[stop], start
+
+    for idx in range(start, stop):
+
+        if arr[idx] <= pivot:
+
+            arr[split], arr[idx] = arr[idx], arr[split]
+            split += 1
+
+    arr[split], arr[stop] = arr[stop], arr[split]
+    quicksort(arr, start, split - 1)
+    quicksort(arr, split + 1, stop)
+
+
+#data types
